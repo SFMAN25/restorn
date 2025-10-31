@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم سي فود | Sea Food Restaurant</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:wght@600&display=swap');
+
+    :root {
+      --blue: #003b73;
+      --light-blue: #0077b6;
+      --gold: #d4af37;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--blue);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: rgba(0, 59, 115, 0.9);
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--white);
+      margin: 0 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold);
+    }
+
+    #lang-toggle {
+      background-color: var(--gold);
+      border: none;
+      color: var(--blue);
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 50, 0.6);
+    }
+
+    .hero .content {
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue);
+      padding: 12px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #b9972b;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.05);
+      border-color: var(--gold);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 40px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--gold);
+    }
+
+    .contact-info {
+      max-width: 500px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: #002244;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ccc;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🐟 Sea Food</div>
+    <nav>
+      <a href="#home" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+      <a href="#menu" data-ar="القائمة" data-en="Menu">القائمة</a>
+      <a href="#gallery" data-ar="المعرض" data-en="Gallery">المعرض</a>
+      <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    </nav>
+    <button id="lang-toggle">EN</button>
+  </header>
+
+  <!-- الصفحة الرئيسية -->
+  <section class="hero" id="home">
+    <div class="content">
+      <h1 data-ar="مطعم سي فود" data-en="Sea Food Restaurant">مطعم سي فود</h1>
+      <p data-ar="أشهى المأكولات البحرية الطازجة يوميًا" data-en="Fresh seafood delicacies served daily">
+        أشهى المأكولات البحرية الطازجة يوميًا
+      </p>
+      <a href="#menu" class="btn" data-ar="اكتشف قائمتنا" data-en="Discover Our Menu">اكتشف قائمتنا</a>
+    </div>
+  </section>
+
+  <!-- من نحن -->
+  <section class="about" id="about">
+    <h2 data-ar="من نحن" data-en="About Us">من نحن</h2>
+    <p data-ar="في مطعم سي فود نقدم أفضل أنواع الأسماك الطازجة والمحار بخبرة طهاة عالميين."
+       data-en="At Sea Food Restaurant, we serve the freshest fish and seafood cooked by expert chefs.">
+       في مطعم سي فود نقدم أفضل أنواع الأسماك الطازجة والمحار بخبرة طهاة عالميين.
+    </p>
+  </section>
+
+  <!-- القائمة -->
+  <section class="menu" id="menu">
+    <h2 data-ar="القائمة" data-en="Menu">القائمة</h2>
+    <div class="menu-items">
+      <div class="menu-item" data-ar="سمك فيليه مشوي" data-en="Grilled Fish Fillet">🐠 سمك فيليه مشوي</div>
+      <div class="menu-item" data-ar="جمبري مشوي" data-en="Grilled Shrimp">🍤 جمبري مشوي</div>
+      <div class="menu-item" data-ar="كاليماري مقلي" data-en="Fried Calamari">🦑 كاليماري مقلي</div>
+      <div class="menu-item" data-ar="شوربة بحرية" data-en="Seafood Soup">🍲 شوربة بحرية</div>
+      <div class="menu-item" data-ar="أرز بالجمبري" data-en="Shrimp Rice">🍚 أرز بالجمبري</div>
+    </div>
+  </section>
+
+  <!-- المعرض -->
+  <section class="gallery" id="gallery">
+    <h2 data-ar="المعرض" data-en="Gallery">المعرض</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Seafood dish">
+      <img src="https://images.unsplash.com/photo-1617196039897-2d7ef14d4564?auto=format&fit=crop&w=800&q=80" alt="Shrimp">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" alt="Fish plate">
+      <img src="https://images.unsplash.com/photo-1625948510444-67c16a2b59c5?auto=format&fit=crop&w=800&q=80" alt="Seafood platter">
+    </div>
+  </section>
+
+  <!-- تواصل معنا -->
+  <section class="contact" id="contact">
+    <h2 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+    <div class="contact-info">
+      <p data-ar="📍 العنوان: الإسكندرية - كورنيش البحر" data-en="📍 Address: Alexandria - Sea Corniche">
+        📍 العنوان: الإسكندرية - كورنيش البحر
+      </p>
+      <p data-ar="📞 الهاتف: 01012345678" data-en="📞 Phone: 01012345678">📞 الهاتف: 01012345678</p>
+      <p data-ar="💬 واتساب: 01012345678" data-en="💬 WhatsApp: 01012345678">💬 واتساب: 01012345678</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 مطعم سي فود | Sea Food Restaurant - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    const langBtn = document.getElementById("lang-toggle");
+    let currentLang = "ar";
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = currentLang === "ar" ? "EN" : "ع";
+
+      document.querySelectorAll("[data-ar]").forEach(el => {
+        el.textContent = currentLang === "ar" ? el.dataset.ar : el.dataset.en;
+      });
+    });
+  </script>
+
+</body>
+</html>
